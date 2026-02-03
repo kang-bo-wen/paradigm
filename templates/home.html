@@ -1,0 +1,709 @@
+{% extends 'base.html' %}
+
+{% block title %}Paradigm - Pathless is the way{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hide navbar on landing page */
+    .navbar {
+        display: none;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 4rem 2rem;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+            radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+        animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.8; }
+    }
+
+    .hero-content {
+        max-width: 1200px;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(10px);
+        animation: fadeInDown 0.8s ease-out;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 800;
+        background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-motto {
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 2rem;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+        font-style: italic;
+    }
+
+    .hero-description {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 800px;
+        margin: 0 auto 3rem;
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 0.8s ease-out 0.8s both;
+    }
+
+    .btn-primary-hero {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #37a9c2 100%);
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary-hero:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        color: white;
+    }
+
+    .btn-secondary-hero {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary-hero:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    /* Features Section */
+    .features-section {
+        padding: 8rem 2rem;
+        background: #ffffff;
+        position: relative;
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 5rem;
+    }
+
+    .section-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: #f0f4ff;
+        color: #6366f1;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .section-description {
+        font-size: 1.2rem;
+        color: #64748b;
+        line-height: 1.8;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        padding: 2.5rem;
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .feature-card.animate-in {
+        animation: floatIn 0.8s ease-out forwards;
+    }
+
+    /* Primary featured cards - larger and more prominent */
+    .feature-card.primary {
+        grid-column: span 6;
+        background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        border: 2px solid #e2e8f0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Secondary cards - smaller */
+    .feature-card.secondary {
+        grid-column: span 4;
+        padding: 2rem;
+    }
+
+    @keyframes floatIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Floating animation for continuous subtle movement */
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .feature-card.primary {
+        animation-delay: 0.2s;
+    }
+
+    .feature-card.animate-in.primary:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    .feature-card.animate-in.primary:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .feature-card.animate-in.secondary:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .feature-card.animate-in.secondary:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .feature-card.animate-in.secondary:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    .feature-card.animate-in.secondary:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+
+    /* Vision section animations */
+    .vision-content {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+    .vision-content.animate-in {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Gradient animation for hero background */
+    @keyframes gradientShift {
+        0%, 100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    .hero-section {
+        background: linear-gradient(270deg, #0f0f23, #1a1a2e, #16213e, #0f0f23);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15);
+        border-color: #c7d2fe;
+    }
+
+    .feature-card.primary:hover {
+        transform: translateY(-10px) scale(1.01);
+        box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotateZ(5deg);
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card.primary .feature-icon {
+        font-size: 3.5rem;
+    }
+
+    .feature-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 1rem;
+    }
+
+    .feature-description {
+        color: #64748b;
+        line-height: 1.7;
+        font-size: 1rem;
+    }
+
+    /* Vision Section */
+    .vision-section {
+        padding: 8rem 2rem;
+        background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        color: white;
+    }
+
+    .vision-content {
+        max-width: 1000px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .vision-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 2rem;
+        line-height: 1.3;
+    }
+
+    .vision-text {
+        font-size: 1.2rem;
+        line-height: 1.9;
+        opacity: 0.95;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        padding: 6rem 2rem;
+        background: #f8fafc;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        max-width: 1000px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .stat-item {
+        padding: 2rem;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 8rem 2rem;
+        background: #0f172a;
+        color: white;
+        text-align: center;
+    }
+
+    .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-description {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 3rem 1.5rem;
+        }
+
+        .features-section,
+        .vision-section,
+        .cta-section {
+            padding: 4rem 1.5rem;
+        }
+
+        .stats-section {
+            padding: 3rem 1.5rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn-primary-hero,
+        .btn-secondary-hero {
+            width: 100%;
+        }
+
+        .feature-card.primary,
+        .feature-card.secondary {
+            grid-column: span 12;
+        }
+    }
+</style>
+
+<script>
+    // Intersection Observer for scroll-triggered animations
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('animate-in');
+                    }, index * 100); // Stagger animation
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Observe stats
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            observer.observe(stat);
+        });
+
+        // Add floating animation to stats
+        const statObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'floatIn 0.8s ease-out forwards';
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            stat.style.opacity = '0';
+            stat.style.transform = 'translateY(30px)';
+            statObserver.observe(stat);
+        });
+
+        // Animate vision section
+        const visionContent = document.querySelector('.vision-content');
+        if (visionContent) {
+            const visionObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                        visionObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            visionObserver.observe(visionContent);
+        }
+
+        // Parallax effect on scroll
+        let ticking = false;
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    const scrolled = window.pageYOffset;
+                    const parallaxElements = document.querySelectorAll('.feature-card.animate-in');
+
+                    parallaxElements.forEach((el, index) => {
+                        const speed = 0.05 + (index * 0.01);
+                        const yPos = -(scrolled * speed);
+                        el.style.transform = `translateY(${yPos}px)`;
+                    });
+
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        
+        <h1 class="hero-title">Paradigm</h1>
+        <p class="hero-motto">"Pathless is the way."</p>
+        <p class="hero-description">
+            Deconstructing the rigid hierarchical structure of traditional social networks, reshaping a dynamic, organic, and highly malleable community ecosystem.
+
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'accounts:login' %}" class="btn-primary-hero">登录</a>
+            <a href="{% url 'accounts:register' %}" class="btn-secondary-hero">注册</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="section-header">
+
+        <h2 class="section-title">Breaking Tradition, Redefining Social</h2>
+        <p class="section-description">
+            Paradigm is not just a social platform, but a meta-construction kit for community forms
+        </p>
+    </div>
+
+    <div class="features-grid">
+        <!-- Primary Featured Cards -->
+        <div class="feature-card primary">
+            <span class="feature-icon">🌐</span>
+            <h3 class="feature-title">Unified Identity System</h3>
+            <p class="feature-description">
+                Users have only one core identity, and all community interactions are projections of this identity across different dimensions. Communities are no longer isolated islands that confine relationships, but prisms that reflect personality.
+            </p>
+        </div>
+
+        <div class="feature-card primary">
+            <span class="feature-icon">⚙️</span>
+            <h3 class="feature-title">Hyper-Dimensional Configuration Engine</h3>
+            <p class="feature-description">
+                From content feed algorithms to member admission mechanisms, from incentive models to permission systems, creators have complete programming rights over the underlying logic of communities.
+            </p>
+        </div>
+
+        <!-- Secondary Cards -->
+        <div class="feature-card secondary">
+            <span class="feature-icon">🤝</span>
+            <h3 class="feature-title">Global Friend Relationships</h3>
+            <p class="feature-description">
+                Friend relationships transcend community barriers and continue to grow. No matter which community you're active in, your friend relationships always accompany you.
+            </p>
+        </div>
+
+        <div class="feature-card secondary">
+            <span class="feature-icon">🧠</span>
+            <h3 class="feature-title">Intelligent Sorting Algorithm</h3>
+            <p class="feature-description">
+                Smart content sorting based on custom feedback, view counts, and time factors. Each community can define its unique content recommendation mechanism.
+            </p>
+        </div>
+
+        <div class="feature-card secondary">
+            <span class="feature-icon">🎨</span>
+            <h3 class="feature-title">Personalized Communities</h3>
+            <p class="feature-description">
+                Whether it's a strictly hierarchical academic guild or an absolutely flat interest tribe, Paradigm can incubate unique community species.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Vision Section -->
+<section class="vision-section">
+    <div class="vision-content">
+        <h2 class="vision-title">Our Vision</h2>
+        <p class="vision-text">
+            Paradigm's core vision is to deconstruct the rigid hierarchical structure of traditional social networks and reshape a dynamic, organic, and highly malleable community ecosystem.
+        </p>
+        <p class="vision-text">
+            We firmly believe that true social innovation stems from transcending "patterns". Therefore, Paradigm is not just a social platform, but a Meta-Construction Kit for community forms.
+        </p>
+        <p class="vision-text">
+            Allowing every unique social vision to find fertile ground for implementation.
+        </p>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Community Possibilities</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Unified Identity</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Customization Freedom</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Hierarchical Barriers</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2 class="cta-title">准备好开始了吗？</h2>
+        <p class="cta-description">
+            加入 Paradigm，体验全新的社交网络模式。创建社群、发布内容、结交好友，一切由你定义。
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'accounts:register' %}" class="btn-primary-hero">立即注册</a>
+            <a href="{% url 'accounts:login' %}" class="btn-secondary-hero">已有账户？登录</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

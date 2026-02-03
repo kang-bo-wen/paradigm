@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}编辑社群 - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>编辑社群</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">保存</button>
+    </form>
+</div>
+{% endblock %}

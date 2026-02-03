@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}添加好友 - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>向 {{ to_user.username }} 发送好友请求</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>附加消息（可选）</label>
+            <textarea name="message" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">发送请求</button>
+    </form>
+</div>
+{% endblock %}

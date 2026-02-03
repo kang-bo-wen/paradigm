@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}成员列表 - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ community.name }} - 成员列表</h2>
+    <h4>管理员</h4>
+    {% for admin in admins %}
+    <div>{{ admin.username }}</div>
+    {% endfor %}
+    <h4 class="mt-4">成员</h4>
+    {% for member in members %}
+    <div>{{ member.username }}</div>
+    {% endfor %}
+</div>
+{% endblock %}

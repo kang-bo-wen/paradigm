@@ -1,0 +1,600 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }} 的资料 - Paradigm{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+        min-height: 100vh;
+    }
+
+    .profile-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .profile-header {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+    .profile-header-content {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #e2e8f0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .profile-avatar-placeholder {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #37a9c2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 3rem;
+        border: 4px solid #e2e8f0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .profile-info {
+        flex: 1;
+    }
+
+    .profile-username {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-email {
+        font-size: 1rem;
+        color: #64748b;
+        margin-bottom: 1rem;
+    }
+
+    .profile-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .profile-tag {
+        background: linear-gradient(135deg, #667eea 0%, #37a9c2 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #37a9c2 100%);
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        color: white;
+    }
+
+    .btn-secondary {
+        background: #f1f5f9;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 12px;
+        color: #475569;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .profile-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .section-icon {
+        font-size: 1.75rem;
+    }
+
+    .bio-text {
+        font-size: 1rem;
+        color: #475569;
+        line-height: 1.8;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        border: 2px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        border-color: #667eea;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #37a9c2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin-top: 1.5rem;
+    }
+
+    .word-chart-container {
+        position: relative;
+        height: 350px;
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #94a3b8;
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    .empty-state-text {
+        font-size: 1.1rem;
+    }
+
+    .period-selector {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        background: #f1f5f9;
+        padding: 0.5rem;
+        border-radius: 12px;
+        width: fit-content;
+    }
+
+    .period-btn {
+        padding: 0.5rem 1.5rem;
+        border: none;
+        background: transparent;
+        color: #64748b;
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .period-btn:hover {
+        color: #475569;
+    }
+
+    .period-btn.active {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+        .profile-header-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .profile-actions {
+            justify-content: center;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-header-content">
+            {% if profile_user.avatar %}
+            <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
+            {% else %}
+            <div class="profile-avatar-placeholder">{{ profile_user.username|slice:":1"|upper }}</div>
+            {% endif %}
+
+            <div class="profile-info">
+                <h1 class="profile-username">{{ profile_user.username }}</h1>
+                <div class="profile-email">{{ profile_user.email }}</div>
+
+                {% if tags_list %}
+                <div class="profile-tags">
+                    {% for tag in tags_list %}
+                    <span class="profile-tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="profile-actions">
+                    {% if is_own_profile %}
+                    <a href="{% url 'accounts:edit_profile' %}" class="btn-primary">编辑资料</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bio Section -->
+    {% if profile_user.bio %}
+    <div class="profile-section">
+        <h2 class="section-title">
+            <span class="section-icon">📝</span>
+            个人简介
+        </h2>
+        <p class="bio-text">{{ profile_user.bio }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Interaction Data (Only for friends) -->
+    {% if is_friend and interaction_data %}
+    <div class="profile-section">
+        <h2 class="section-title">
+            <span class="section-icon">📊</span>
+            互动数据
+        </h2>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ interaction_data.total_messages }}</div>
+                <div class="stat-label">总消息数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ interaction_data.sent_by_me }}</div>
+                <div class="stat-label">我发送的</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ interaction_data.received_from_friend }}</div>
+                <div class="stat-label">收到的</div>
+            </div>
+        </div>
+
+        <!-- Message Frequency Chart -->
+        <h3 style="font-size: 1.25rem; font-weight: 600; color: #0f172a; margin-bottom: 1rem;">互动频率</h3>
+
+        <!-- Period Selector -->
+        <div class="period-selector">
+            <button class="period-btn" data-period="week" onclick="switchPeriod('week')">周</button>
+            <button class="period-btn active" data-period="month" onclick="switchPeriod('month')">月</button>
+            <button class="period-btn" data-period="year" onclick="switchPeriod('year')">年</button>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="frequencyChart"></canvas>
+        </div>
+    </div>
+
+    <!-- High Frequency Words -->
+    {% if interaction_data.word_freq %}
+    <div class="profile-section">
+        <h2 class="section-title">
+            <span class="section-icon">💬</span>
+            高频词汇 TOP5
+        </h2>
+        <div class="word-chart-container">
+            <canvas id="wordChart"></canvas>
+        </div>
+    </div>
+    {% endif %}
+    {% elif not is_friend and not is_own_profile %}
+    <div class="profile-section">
+        <div class="empty-state">
+            <div class="empty-state-icon">🔒</div>
+            <div class="empty-state-text">添加为好友后可查看互动数据</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if is_friend and interaction_data %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Prepare data for all periods
+    const weekData = {{ interaction_data.week_counts|safe }};
+    const monthData = {{ interaction_data.month_counts|safe }};
+    const yearData = {{ interaction_data.year_counts|safe }};
+
+    // Store all datasets
+    const allData = {
+        week: weekData,
+        month: monthData,
+        year: yearData
+    };
+
+    // Current period
+    let currentPeriod = 'month';
+
+    // Function to format dates based on period
+    function formatDate(dateStr, period) {
+        if (period === 'year') {
+            // Year format is 'YYYY-MM'
+            const [year, month] = dateStr.split('-');
+            return `${parseInt(month)}月`;
+        } else {
+            // Week and month format is 'YYYY-MM-DD'
+            const d = new Date(dateStr);
+            return `${d.getMonth() + 1}/${d.getDate()}`;
+        }
+    }
+
+    // Function to get data for a period
+    function getPeriodData(period) {
+        const data = allData[period];
+        const dates = Object.keys(data).reverse();
+        const counts = dates.map(date => data[date]);
+        const labels = dates.map(date => formatDate(date, period));
+        return { dates, counts, labels };
+    }
+
+    // Create frequency chart
+    const ctx = document.getElementById('frequencyChart').getContext('2d');
+    const initialData = getPeriodData('month');
+
+    const frequencyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: initialData.labels,
+            datasets: [{
+                label: '消息数量',
+                data: initialData.counts,
+                borderColor: 'rgb(102, 126, 234)',
+                backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: 'rgb(102, 126, 234)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    padding: 12,
+                    titleFont: {
+                        size: 14
+                    },
+                    bodyFont: {
+                        size: 13
+                    },
+                    cornerRadius: 8
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,
+                        font: {
+                            size: 12
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    }
+                },
+                x: {
+                    ticks: {
+                        font: {
+                            size: 11
+                        },
+                        maxRotation: 45,
+                        minRotation: 45
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    // Function to switch period
+    function switchPeriod(period) {
+        currentPeriod = period;
+
+        // Update button states
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelector(`[data-period="${period}"]`).classList.add('active');
+
+        // Get new data
+        const newData = getPeriodData(period);
+
+        // Update chart
+        frequencyChart.data.labels = newData.labels;
+        frequencyChart.data.datasets[0].data = newData.counts;
+        frequencyChart.update();
+    }
+
+    // Create word frequency pie chart
+    {% if interaction_data.word_freq %}
+    const wordData = [
+        {% for word, count in interaction_data.word_freq %}
+        ['{{ word }}', {{ count }}]{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+    const words = wordData.map(item => item[0]);
+    const wordCounts = wordData.map(item => item[1]);
+
+    const wordCtx = document.getElementById('wordChart').getContext('2d');
+    new Chart(wordCtx, {
+        type: 'doughnut',
+        data: {
+            labels: words,
+            datasets: [{
+                data: wordCounts,
+                backgroundColor: [
+                    'rgba(102, 126, 234, 0.8)',
+                    'rgba(55, 169, 194, 0.8)',
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(236, 72, 153, 0.8)',
+                    'rgba(251, 146, 60, 0.8)'
+                ],
+                borderColor: [
+                    'rgb(102, 126, 234)',
+                    'rgb(55, 169, 194)',
+                    'rgb(139, 92, 246)',
+                    'rgb(236, 72, 153)',
+                    'rgb(251, 146, 60)'
+                ],
+                borderWidth: 2,
+                hoverOffset: 20,
+                hoverBorderWidth: 3,
+                hoverBorderColor: '#ffffff',
+                hoverBackgroundColor: [
+                    'rgba(102, 126, 234, 1)',
+                    'rgba(55, 169, 194, 1)',
+                    'rgba(139, 92, 246, 1)',
+                    'rgba(236, 72, 153, 1)',
+                    'rgba(251, 146, 60, 1)'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                animateRotate: true,
+                animateScale: true,
+                duration: 1000,
+                easing: 'easeInOutQuart'
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        font: {
+                            size: 13,
+                            weight: '500'
+                        },
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    padding: 12,
+                    titleFont: {
+                        size: 14
+                    },
+                    bodyFont: {
+                        size: 13
+                    },
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.parsed || 0;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = ((value / total) * 100).toFixed(1);
+                            return `${label}: ${value} 次 (${percentage}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    {% endif %}
+</script>
+{% endif %}
+{% endblock %}

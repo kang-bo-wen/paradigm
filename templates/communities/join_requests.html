@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}加入申请 - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ community.name }} - 加入申请</h2>
+    {% for request in requests %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p>{{ request.user.username }} 申请加入</p>
+            <a href="{% url 'communities:approve_request' community.id request.id %}" class="btn btn-success btn-sm">批准</a>
+            <a href="{% url 'communities:reject_request' community.id request.id %}" class="btn btn-danger btn-sm">拒绝</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

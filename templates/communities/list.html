@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}发现社群 - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>发现社群</h2>
+    <div class="row mt-4">
+        {% for community in communities %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ community.name }}</h5>
+                    <p>{{ community.description|truncatewords:20 }}</p>
+                    <a href="{% url 'communities:detail' community.id %}" class="btn btn-primary btn-sm">查看详情</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

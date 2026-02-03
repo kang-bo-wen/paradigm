@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}搜索用户 - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>搜索用户</h2>
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="输入用户名或邮箱" value="{{ query }}">
+            <button type="submit" class="btn btn-primary">搜索</button>
+        </div>
+    </form>
+
+    {% for user in results %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>{{ user.username }}</h5>
+            <p>{{ user.bio|truncatewords:20 }}</p>
+            {% if user.id in friendships %}
+            <span class="badge bg-success">已是好友</span>
+            {% elif user.id in sent_requests %}
+            <span class="badge bg-warning">已发送请求</span>
+            {% else %}
+            <a href="{% url 'friends:send_request' user.id %}" class="btn btn-primary btn-sm">添加好友</a>
+            {% endif %}
+            <a href="{% url 'accounts:profile' user.id %}" class="btn btn-outline-secondary btn-sm">查看资料</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

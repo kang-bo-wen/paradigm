@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}{{ community.name }} - Paradigm{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ community.name }}</h2>
+    <p>{{ community.description }}</p>
+
+    {% if is_member %}
+    <ul class="nav nav-tabs mt-4">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#posts">社群动态</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#my-posts">我的帖子</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#members">成员</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#discussions">讨论</a></li>
+    </ul>
+
+    <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="posts">
+            <a href="{% url 'posts:create' community.id %}" class="btn btn-primary mb-3">发布帖子</a>
+            {% for post in posts %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5><a href="{% url 'posts:detail' post.id %}">{{ post.title|default:post.content|truncatewords:10 }}</a></h5>
+                    <p>{{ post.content|truncatewords:30 }}</p>
+                    <small>作者: {{ post.author.username }} | 浏览: {{ post.view_count }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="tab-pane fade" id="my-posts">
+            {% for post in my_posts %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5>{{ post.title|default:post.content|truncatewords:10 }}</h5>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="tab-pane fade" id="members">
+            {% for member in members %}
+            <div class="mb-2">{{ member.username }}</div>
+            {% endfor %}
+        </div>
+        <div class="tab-pane fade" id="discussions">
+            <a href="{% url 'posts:create_discussion' community.id %}" class="btn btn-primary mb-3">发起讨论</a>
+            {% for discussion in discussions %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5><a href="{% url 'posts:discussion_detail' discussion.id %}">{{ discussion.title }}</a></h5>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <a href="{% url 'communities:join' community.id %}" class="btn btn-primary">加入社群</a>
+    {% endif %}
+</div>
+{% endblock %}
